@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الشخصية والذكاء</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- الصفحة الرئيسية -->
+        <div id="home-page" class="page active">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>اختبار الشخصية والذكاء</h1>
+            </div>
+            
+            <div class="intro">
+                <p>اكتشف شخصيتك وقدراتك العقلية من خلال اختبار علمي ممتع</p>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-user-circle"></i>
+                        <span>تحليل الشخصية</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <span>تقييم الذكاء</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>خصوصية تامة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="test-info">
+                <div class="info-box">
+                    <h3><i class="fas fa-clock"></i> المدة</h3>
+                    <p>10-15 دقيقة</p>
+                </div>
+                <div class="info-box">
+                    <h3><i class="fas fa-question-circle"></i> عدد الأسئلة</h3>
+                    <p>30 سؤال</p>
+                </div>
+                <div class="info-box">
+                    <h3><i class="fas fa-chart-bar"></i> النتائج</h3>
+                    <p>فورية مفصلة</p>
+                </div>
+            </div>
+            
+            <button id="start-btn" class="btn-primary">
+                ابدأ الاختبار <i class="fas fa-arrow-left"></i>
+            </button>
+            
+            <div class="privacy-note">
+                <i class="fas fa-lock"></i>
+                <p>جميع البيانات مجهولة ولأغراض تعليمية فقط</p>
+            </div>
+        </div>
+
+        <!-- صفحة الاختبار -->
+        <div id="test-page" class="page">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="current-question">1</span> / <span id="total-questions">30</span>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-type" id="question-type">شخصية</div>
+                <h2 id="question-text">هل تستمتع بالاجتماعات الاجتماعية؟</h2>
+                <div class="options" id="options-container">
+                    <!-- سيتم إضافة الخيارات عبر JavaScript -->
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button id="prev-btn" class="btn-secondary">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button id="next-btn" class="btn-primary">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+                <button id="submit-btn" class="btn-submit" style="display: none;">
+                    <i class="fas fa-paper-plane"></i> عرض النتائج
+                </button>
+            </div>
+        </div>
+
+        <!-- صفحة النتائج -->
+        <div id="results-page" class="page">
+            <div class="results-header">
+                <h1><i class="fas fa-trophy"></i> نتائج اختبارك</h1>
+                <p>تحليل مفصل لشخصيتك وقدراتك</p>
+            </div>
+            
+            <div class="results-container">
+                <!-- نتائج الشخصية -->
+                <div class="result-section">
+                    <h2><i class="fas fa-user"></i> تحليل الشخصية</h2>
+                    <div class="traits-grid">
+                        <div class="trait">
+                            <div class="trait-name">
+                                <span>الانبساطية</span>
+                                <span id="extraversion-score">0%</span>
+                            </div>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="extraversion-bar"></div>
+                            </div>
+                        </div>
+                        <div class="trait">
+                            <div class="trait-name">
+                                <span>الضميرية</span>
+                                <span id="conscientiousness-score">0%</span>
+                            </div>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="conscientiousness-bar"></div>
+                            </div>
+                        </div>
+                        <div class="trait">
+                            <div class="trait-name">
+                                <span>الانفتاح</span>
+                                <span id="openness-score">0%</span>
+                            </div>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="openness-bar"></div>
+                            </div>
+                        </div>
+                        <div class="trait">
+                            <div class="trait-name">
+                                <span>القبول</span>
+                                <span id="agreeableness-score">0%</span>
+                            </div>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="agreeableness-bar"></div>
+                            </div>
+                        </div>
+                        <div class="trait">
+                            <div class="trait-name">
+                                <span>العصابية</span>
+                                <span id="neuroticism-score">0%</span>
+                            </div>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="neuroticism-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نتائج الذكاء -->
+                <div class="result-section">
+                    <h2><i class="fas fa-brain"></i> تقدير الذكاء</h2>
+                    <div class="iq-result">
+                        <div class="iq-circle">
+                            <div class="iq-score" id="iq-score">100</div>
+                            <div class="iq-label">IQ تقديري</div>
+                        </div>
+                        <div class="iq-description">
+                            <p id="iq-description">جيد</p>
+                            <div class="iq-scale">
+                                <span>منخفض</span>
+                                <div class="iq-scale-bar">
+                                    <div class="iq-scale-fill" id="iq-scale-fill"></div>
+                                </div>
+                                <span>مرتفع</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نقاط القوة والتوصيات -->
+                <div class="result-section">
+                    <h2><i class="fas fa-lightbulb"></i> نقاط القوة والتوصيات</h2>
+                    <div class="strengths-container">
+                        <div class="strengths">
+                            <h3>نقاط قوتك:</h3>
+                            <ul id="strengths-list">
+                                <!-- سيتم إضافتها عبر JS -->
+                            </ul>
+                        </div>
+                        <div class="recommendations">
+                            <h3>توصيات للتحسين:</h3>
+                            <ul id="recommendations-list">
+                                <!-- سيتم إضافتها عبر JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button id="restart-btn" class="btn-primary">
+                    <i class="fas fa-redo"></i> إعادة الاختبار
+                </button>
+                <button id="share-btn" class="btn-secondary">
+                    <i class="fas fa-share"></i> مشاركة النتائج
+                </button>
+                <button id="home-btn" class="btn-secondary">
+                    <i class="fas fa-home"></i> الصفحة الرئيسية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
