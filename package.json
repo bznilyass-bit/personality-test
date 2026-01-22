@@ -1,0 +1,21 @@
+{
+  "name": "personality-test",
+  "version": "1.0.0",
+  "description": "A personality and intelligence test application",
+  "type": "module",
+  "scripts": {
+    "dev": "serve",
+    "build": "echo 'No build step needed for static site'"
+  },
+  "keywords": [
+    "personality",
+    "test",
+    "intelligence",
+    "analytics"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.6.1"
+  }
+}
